@@ -16,15 +16,13 @@ const options = getHeaderOptions(lang);
     </a>
     <nav>
         <ul class={`grid grid-flow-col auto-cols-auto divide-x divide-black`}>
-            {
-                options.map((option) => (
-                    <li class="text-center px-4">
-                        <a href={option.href} target={option.target}>
-                            {option.text}
-                        </a>
-                    </li>
-                ))
-            }
+            {options.map((option) => (
+                <li class="text-center px-4">
+                    <a href={option.href} target={option.target}>
+                        {option.text}
+                    </a>
+                </li>
+            ))}
         </ul>
     </nav>
 </header>
