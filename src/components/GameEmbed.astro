@@ -1,0 +1,44 @@
+---
+// Click-to-play embed for a Godot web build hosted on R2.
+// Nothing from the game's host is loaded until the visitor clicks Play,
+// and that click also unlocks audio in the browser.
+interface Props {
+  src?: string;
+  title?: string;
+}
+
+const {
+  src = "https://static.dl-toys.com/rhythm/index.html",
+  title = "Game",
+} = Astro.props;
+---
+
+<div
+  class="game-embed relative grid aspect-video w-full place-items-center overflow-hidden rounded-lg bg-[#1a1410] shadow-lg"
+  data-src={src}
+  data-title={title}
+>
+  <button
+    type="button"
+    class="cursor-pointer rounded-md border-2 border-white px-8 py-3 text-xl text-white transition hover:bg-white hover:text-[#1a1410] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+  >
+    ▶ Play
+  </button>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLDivElement>(".game-embed")
+    .forEach((box) => {
+      box.querySelector("button")!.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src = box.dataset.src!;
+        frame.title = box.dataset.title!;
+        frame.allow = "autoplay; fullscreen; gamepad";
+        frame.className = "h-full w-full border-0";
+        // Send keyboard input to the game once it has loaded.
+        frame.addEventListener("load", () => frame.focus());
+        box.replaceChildren(frame);
+      });
+    });
+</script>

@@ -1,0 +1,27 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Game } from "../data/games";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import GameEmbed from "./GameEmbed.astro";
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<main class="flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-8">
+  <a href={getRelativeLocaleUrl(lang, "games")} class="text-sm underline">
+    ← {t("games:back")}
+  </a>
+  <h1 class="text-2xl">{game.title[lang]}</h1>
+  <p>{game.description[lang]}</p>
+  <GameEmbed src={game.src} title={game.title[lang]} />
+  <p class="text-sm text-gray-600">
+    {t("games:made-with")} {game.engine}. {t("games:download")}{" "}
+    {game.downloadSize} {t("games:on-play")}
+  </p>
+</main>

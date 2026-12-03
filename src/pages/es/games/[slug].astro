@@ -1,0 +1,15 @@
+---
+import GamePage from "../../../components/GamePage.astro";
+import { games } from "../../../data/games";
+import Layout from "../../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props;
+---
+
+<Layout>
+  <GamePage game={game} />
+</Layout>

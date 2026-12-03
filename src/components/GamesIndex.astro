@@ -1,0 +1,28 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { games } from "../data/games";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<main class="w-full flex-1 px-4 md:w-1/2 md:px-0">
+  <h1 class="mt-3 text-2xl">{t("games:title")}</h1>
+  <p class="mt-4">{t("games:intro")}</p>
+  <ul class="mt-4">
+    {
+      games.map((game) => (
+        <li class="mt-2">
+          <a
+            href={getRelativeLocaleUrl(lang, `games/${game.slug}`)}
+            class="underline"
+          >
+            {game.title[lang]}
+          </a>{" "}
+          — {game.description[lang]}
+        </li>
+      ))
+    }
+  </ul>
+</main>

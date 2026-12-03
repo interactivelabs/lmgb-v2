@@ -38,6 +38,13 @@ export const ui = {
     "langs:es": "Spanish",
 
     "joins:and": "and",
+
+    "games:title": "Games",
+    "games:intro": "Small games I've made.",
+    "games:made-with": "Made with",
+    "games:download": "Downloads about",
+    "games:on-play": "when you press Play.",
+    "games:back": "All games",
   },
   es: {
     "home:intro-work":
@@ -72,6 +79,13 @@ export const ui = {
     "langs:es": "Español",
 
     "joins:and": "y",
+
+    "games:title": "Juegos",
+    "games:intro": "Pequeños juegos que he hecho.",
+    "games:made-with": "Hecho con",
+    "games:download": "Descarga aproximadamente",
+    "games:on-play": "al presionar Play.",
+    "games:back": "Todos los juegos",
   },
 } as const;
 
@@ -81,6 +95,14 @@ export const headerOptions = [
     label: {
       en: "About",
       es: "Conóceme",
+    },
+    target: "_self",
+  },
+  {
+    href: "games",
+    label: {
+      en: "Games",
+      es: "Juegos",
     },
     target: "_self",
   },
